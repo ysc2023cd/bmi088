@@ -91,6 +91,7 @@ int main(void)
   MX_SPI1_Init();
   MX_TIM6_Init();
   /* USER CODE BEGIN 2 */
+  HAL_TIM_Base_Start_IT(&htim6);
   bmi088_init();
   /* USER CODE END 2 */
 
