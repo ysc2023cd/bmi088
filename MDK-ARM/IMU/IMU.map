@@ -71,17 +71,32 @@ Section Cross References
     bmi088.o(.text.bmi088_init) refers to bmi088.o(.text.BMI088_GYRO_NS_L) for BMI088_GYRO_NS_L
     bmi088.o(.text.bmi088_init) refers to bmi088.o(.text.BMI088_GYRO_NS_H) for BMI088_GYRO_NS_H
     bmi088.o(.ARM.exidx.text.bmi088_init) refers to bmi088.o(.text.bmi088_init) for [Anonymous Symbol]
-    callback.o(.text.HAL_TIM_PeriodElapsedCallback) refers to callback.o(.bss.acc_data) for acc_data
-    callback.o(.text.HAL_TIM_PeriodElapsedCallback) refers to bmi088.o(.text.bmi088_accel_read_reg) for bmi088_accel_read_reg
+    callback.o(.text.HAL_TIM_PeriodElapsedCallback) refers to main.o(.bss.timIT) for timIT
     callback.o(.ARM.exidx.text.HAL_TIM_PeriodElapsedCallback) refers to callback.o(.text.HAL_TIM_PeriodElapsedCallback) for [Anonymous Symbol]
+    imu.o(.text.IMU_Init) refers to bmi088.o(.text.bmi088_accel_write_single_reg) for bmi088_accel_write_single_reg
+    imu.o(.text.IMU_Init) refers to bmi088.o(.text.bmi088_gyro_write_single_reg) for bmi088_gyro_write_single_reg
+    imu.o(.ARM.exidx.text.IMU_Init) refers to imu.o(.text.IMU_Init) for [Anonymous Symbol]
+    imu.o(.text.IMU_Update) refers to imu.o(.text._ZL11IMU_ReadRawP3IMU) for IMU_ReadRaw(IMU*)
+    imu.o(.text.IMU_Update) refers to imu.o(.text._ZL14IMU_RawToFloatP3IMU) for IMU_RawToFloat(IMU*)
+    imu.o(.text.IMU_Update) refers to imu.o(.text._ZL14IMU_ApplyScaleP3IMU) for IMU_ApplyScale(IMU*)
+    imu.o(.ARM.exidx.text.IMU_Update) refers to imu.o(.text.IMU_Update) for [Anonymous Symbol]
+    imu.o(.text._ZL11IMU_ReadRawP3IMU) refers to bmi088.o(.text.bmi088_accel_read_reg) for bmi088_accel_read_reg
+    imu.o(.text._ZL11IMU_ReadRawP3IMU) refers to bmi088.o(.text.bmi088_gyro_read_reg) for bmi088_gyro_read_reg
+    imu.o(.ARM.exidx.text._ZL11IMU_ReadRawP3IMU) refers to imu.o(.text._ZL11IMU_ReadRawP3IMU) for [Anonymous Symbol]
+    imu.o(.ARM.exidx.text._ZL14IMU_RawToFloatP3IMU) refers to imu.o(.text._ZL14IMU_RawToFloatP3IMU) for [Anonymous Symbol]
+    imu.o(.ARM.exidx.text._ZL14IMU_ApplyScaleP3IMU) refers to imu.o(.text._ZL14IMU_ApplyScaleP3IMU) for [Anonymous Symbol]
     main.o(.text.main) refers to stm32f4xx_hal.o(.text.HAL_Init) for HAL_Init
     main.o(.text.main) refers to main.o(.text.SystemClock_Config) for SystemClock_Config
     main.o(.text.main) refers to gpio.o(.text.MX_GPIO_Init) for MX_GPIO_Init
     main.o(.text.main) refers to spi.o(.text.MX_SPI1_Init) for MX_SPI1_Init
     main.o(.text.main) refers to tim.o(.text.MX_TIM6_Init) for MX_TIM6_Init
+    main.o(.text.main) refers to tim.o(.bss.htim6) for htim6
+    main.o(.text.main) refers to stm32f4xx_hal_tim.o(.text.HAL_TIM_Base_Start_IT) for HAL_TIM_Base_Start_IT
     main.o(.text.main) refers to bmi088.o(.text.bmi088_init) for bmi088_init
-    main.o(.text.main) refers to main.o(.bss.acc_test) for acc_test
-    main.o(.text.main) refers to bmi088.o(.text.bmi088_accel_read_reg) for bmi088_accel_read_reg
+    main.o(.text.main) refers to main.o(.bss.imu_sensor) for imu_sensor
+    main.o(.text.main) refers to imu.o(.text.IMU_Init) for IMU_Init
+    main.o(.text.main) refers to main.o(.bss.timIT) for timIT
+    main.o(.text.main) refers to imu.o(.text.IMU_Update) for IMU_Update
     main.o(.ARM.exidx.text.main) refers to main.o(.text.main) for [Anonymous Symbol]
     main.o(.text.SystemClock_Config) refers to rt_memclr_w.o(.text) for __aeabi_memclr4
     main.o(.text.SystemClock_Config) refers to stm32f4xx_hal_rcc.o(.text.HAL_RCC_OscConfig) for HAL_RCC_OscConfig
@@ -1054,23 +1069,24 @@ Removing Unused input sections from the image.
     Removing bmi088.o(.ARM.exidx.text.BMI088_ACCEL_NS_H), (8 bytes).
     Removing bmi088.o(.ARM.exidx.text.BMI088_GYRO_NS_L), (8 bytes).
     Removing bmi088.o(.ARM.exidx.text.BMI088_GYRO_NS_H), (8 bytes).
-    Removing bmi088.o(.text.bmi088_accel_write_single_reg), (48 bytes).
     Removing bmi088.o(.ARM.exidx.text.bmi088_accel_write_single_reg), (8 bytes).
     Removing bmi088.o(.ARM.exidx.text.bmi088_accel_read_reg), (8 bytes).
-    Removing bmi088.o(.text.bmi088_gyro_read_reg), (52 bytes).
     Removing bmi088.o(.ARM.exidx.text.bmi088_gyro_read_reg), (8 bytes).
-    Removing bmi088.o(.text.bmi088_gyro_write_single_reg), (48 bytes).
     Removing bmi088.o(.ARM.exidx.text.bmi088_gyro_write_single_reg), (8 bytes).
     Removing bmi088.o(.ARM.exidx.text.bmi088_init), (8 bytes).
     Removing callback.o(.text), (0 bytes).
     Removing callback.o(.ARM.exidx.text.HAL_TIM_PeriodElapsedCallback), (8 bytes).
-    Removing callback.o(.bss.acc_range), (1 bytes).
-    Removing callback.o(.bss.gyr_range), (1 bytes).
     Removing imu.o(.text), (0 bytes).
+    Removing imu.o(.ARM.exidx.text.IMU_Init), (8 bytes).
+    Removing imu.o(.ARM.exidx.text.IMU_Update), (8 bytes).
+    Removing imu.o(.ARM.exidx.text._ZL11IMU_ReadRawP3IMU), (8 bytes).
+    Removing imu.o(.ARM.exidx.text._ZL14IMU_RawToFloatP3IMU), (8 bytes).
+    Removing imu.o(.ARM.exidx.text._ZL14IMU_ApplyScaleP3IMU), (8 bytes).
     Removing main.o(.text), (0 bytes).
     Removing main.o(.ARM.exidx.text.main), (8 bytes).
     Removing main.o(.ARM.exidx.text.SystemClock_Config), (8 bytes).
     Removing main.o(.ARM.exidx.text.Error_Handler), (8 bytes).
+    Removing main.o(.bss.acc_test), (1 bytes).
     Removing main.o(.ARM.use_no_argv), (4 bytes).
     Removing gpio.o(.text), (0 bytes).
     Removing gpio.o(.ARM.exidx.text.MX_GPIO_Init), (8 bytes).
@@ -1556,7 +1572,6 @@ Removing Unused input sections from the image.
     Removing stm32f4xx_hal_tim.o(.ARM.exidx.text.HAL_TIM_Base_Start), (8 bytes).
     Removing stm32f4xx_hal_tim.o(.text.HAL_TIM_Base_Stop), (70 bytes).
     Removing stm32f4xx_hal_tim.o(.ARM.exidx.text.HAL_TIM_Base_Stop), (8 bytes).
-    Removing stm32f4xx_hal_tim.o(.text.HAL_TIM_Base_Start_IT), (246 bytes).
     Removing stm32f4xx_hal_tim.o(.ARM.exidx.text.HAL_TIM_Base_Start_IT), (8 bytes).
     Removing stm32f4xx_hal_tim.o(.text.HAL_TIM_Base_Stop_IT), (82 bytes).
     Removing stm32f4xx_hal_tim.o(.ARM.exidx.text.HAL_TIM_Base_Stop_IT), (8 bytes).
@@ -1863,7 +1878,7 @@ Removing Unused input sections from the image.
     Removing system_stm32f4xx_1.o(.ARM.exidx.text.SystemCoreClockUpdate), (8 bytes).
     Removing system_stm32f4xx_1.o(.rodata.APBPrescTable), (8 bytes).
 
-816 unused section(s) (total 65400 bytes) removed from the image.
+816 unused section(s) (total 65045 bytes) removed from the image.
 
 ==============================================================================
 
@@ -2050,58 +2065,70 @@ Image Symbol Table
     [Anonymous Symbol]                       0x08001ed8   Section        0  stm32f4xx_hal_tim_ex.o(.text.HAL_TIMEx_MasterConfigSynchronization)
     [Anonymous Symbol]                       0x08001ffc   Section        0  stm32f4xx_hal_tim.o(.text.HAL_TIM_Base_Init)
     [Anonymous Symbol]                       0x08002098   Section        0  tim.o(.text.HAL_TIM_Base_MspInit)
-    [Anonymous Symbol]                       0x080020ec   Section        0  stm32f4xx_hal_tim.o(.text.HAL_TIM_IC_CaptureCallback)
-    [Anonymous Symbol]                       0x080020f4   Section        0  stm32f4xx_hal_tim.o(.text.HAL_TIM_IRQHandler)
-    [Anonymous Symbol]                       0x08002310   Section        0  stm32f4xx_hal_tim.o(.text.HAL_TIM_OC_DelayElapsedCallback)
-    [Anonymous Symbol]                       0x08002318   Section        0  stm32f4xx_hal_tim.o(.text.HAL_TIM_PWM_PulseFinishedCallback)
-    [Anonymous Symbol]                       0x08002320   Section        0  callback.o(.text.HAL_TIM_PeriodElapsedCallback)
-    [Anonymous Symbol]                       0x08002350   Section        0  stm32f4xx_hal_tim.o(.text.HAL_TIM_TriggerCallback)
-    [Anonymous Symbol]                       0x08002358   Section        0  stm32f4xx_it.o(.text.HardFault_Handler)
-    [Anonymous Symbol]                       0x0800235c   Section        0  gpio.o(.text.MX_GPIO_Init)
-    [Anonymous Symbol]                       0x0800242c   Section        0  spi.o(.text.MX_SPI1_Init)
-    [Anonymous Symbol]                       0x08002480   Section        0  tim.o(.text.MX_TIM6_Init)
-    [Anonymous Symbol]                       0x080024dc   Section        0  stm32f4xx_it.o(.text.MemManage_Handler)
-    [Anonymous Symbol]                       0x080024e0   Section        0  stm32f4xx_it.o(.text.NMI_Handler)
-    NVIC_EncodePriority                      0x080024e5   Thumb Code   108  stm32f4xx_hal_cortex.o(.text.NVIC_EncodePriority)
-    [Anonymous Symbol]                       0x080024e4   Section        0  stm32f4xx_hal_cortex.o(.text.NVIC_EncodePriority)
-    [Anonymous Symbol]                       0x08002550   Section        0  stm32f4xx_it.o(.text.PendSV_Handler)
-    SPI_EndRxTransaction                     0x08002555   Thumb Code   228  stm32f4xx_hal_spi.o(.text.SPI_EndRxTransaction)
-    [Anonymous Symbol]                       0x08002554   Section        0  stm32f4xx_hal_spi.o(.text.SPI_EndRxTransaction)
-    SPI_EndRxTxTransaction                   0x08002639   Thumb Code   204  stm32f4xx_hal_spi.o(.text.SPI_EndRxTxTransaction)
-    [Anonymous Symbol]                       0x08002638   Section        0  stm32f4xx_hal_spi.o(.text.SPI_EndRxTxTransaction)
-    SPI_WaitFlagStateUntilTimeout            0x08002705   Thumb Code   300  stm32f4xx_hal_spi.o(.text.SPI_WaitFlagStateUntilTimeout)
-    [Anonymous Symbol]                       0x08002704   Section        0  stm32f4xx_hal_spi.o(.text.SPI_WaitFlagStateUntilTimeout)
-    [Anonymous Symbol]                       0x08002830   Section        0  stm32f4xx_it.o(.text.SVC_Handler)
-    SysTick_Config                           0x08002835   Thumb Code    82  stm32f4xx_hal_cortex.o(.text.SysTick_Config)
-    [Anonymous Symbol]                       0x08002834   Section        0  stm32f4xx_hal_cortex.o(.text.SysTick_Config)
-    [Anonymous Symbol]                       0x08002888   Section        0  stm32f4xx_it.o(.text.SysTick_Handler)
-    [Anonymous Symbol]                       0x08002890   Section        0  main.o(.text.SystemClock_Config)
-    [Anonymous Symbol]                       0x08002950   Section        0  system_stm32f4xx_1.o(.text.SystemInit)
-    [Anonymous Symbol]                       0x08002964   Section        0  stm32f4xx_it.o(.text.TIM6_DAC_IRQHandler)
-    [Anonymous Symbol]                       0x08002974   Section        0  stm32f4xx_hal_tim.o(.text.TIM_Base_SetConfig)
-    [Anonymous Symbol]                       0x08002b18   Section        0  stm32f4xx_it.o(.text.UsageFault_Handler)
-    __NVIC_EnableIRQ                         0x08002b1d   Thumb Code    48  stm32f4xx_hal_cortex.o(.text.__NVIC_EnableIRQ)
-    [Anonymous Symbol]                       0x08002b1c   Section        0  stm32f4xx_hal_cortex.o(.text.__NVIC_EnableIRQ)
-    __NVIC_GetPriorityGrouping               0x08002b4d   Thumb Code    16  stm32f4xx_hal_cortex.o(.text.__NVIC_GetPriorityGrouping)
-    [Anonymous Symbol]                       0x08002b4c   Section        0  stm32f4xx_hal_cortex.o(.text.__NVIC_GetPriorityGrouping)
-    __NVIC_SetPriority                       0x08002b5d   Thumb Code    66  stm32f4xx_hal_cortex.o(.text.__NVIC_SetPriority)
-    [Anonymous Symbol]                       0x08002b5c   Section        0  stm32f4xx_hal_cortex.o(.text.__NVIC_SetPriority)
-    __NVIC_SetPriorityGrouping               0x08002ba1   Thumb Code    60  stm32f4xx_hal_cortex.o(.text.__NVIC_SetPriorityGrouping)
-    [Anonymous Symbol]                       0x08002ba0   Section        0  stm32f4xx_hal_cortex.o(.text.__NVIC_SetPriorityGrouping)
-    [Anonymous Symbol]                       0x08002bdc   Section        0  bmi088.o(.text.bmi088_accel_read_reg)
-    [Anonymous Symbol]                       0x08002c1c   Section        0  bmi088.o(.text.bmi088_init)
-    [Anonymous Symbol]                       0x08002c70   Section        0  bmi088.o(.text.bmi088_read_byte)
-    [Anonymous Symbol]                       0x08002cac   Section        0  bmi088.o(.text.bmi088_write_byte)
-    [Anonymous Symbol]                       0x08002ce4   Section        0  bmi088.o(.text.bmi088_write_reg)
-    [Anonymous Symbol]                       0x08002d04   Section        0  main.o(.text.main)
-    $v0                                      0x08002d38   Number         0  fpinit.o(x$fpl$fpinit)
-    x$fpl$fpinit                             0x08002d38   Section       26  fpinit.o(x$fpl$fpinit)
+    [Anonymous Symbol]                       0x080020ec   Section        0  stm32f4xx_hal_tim.o(.text.HAL_TIM_Base_Start_IT)
+    [Anonymous Symbol]                       0x080021e4   Section        0  stm32f4xx_hal_tim.o(.text.HAL_TIM_IC_CaptureCallback)
+    [Anonymous Symbol]                       0x080021ec   Section        0  stm32f4xx_hal_tim.o(.text.HAL_TIM_IRQHandler)
+    [Anonymous Symbol]                       0x08002408   Section        0  stm32f4xx_hal_tim.o(.text.HAL_TIM_OC_DelayElapsedCallback)
+    [Anonymous Symbol]                       0x08002410   Section        0  stm32f4xx_hal_tim.o(.text.HAL_TIM_PWM_PulseFinishedCallback)
+    [Anonymous Symbol]                       0x08002418   Section        0  callback.o(.text.HAL_TIM_PeriodElapsedCallback)
+    [Anonymous Symbol]                       0x08002440   Section        0  stm32f4xx_hal_tim.o(.text.HAL_TIM_TriggerCallback)
+    [Anonymous Symbol]                       0x08002448   Section        0  stm32f4xx_it.o(.text.HardFault_Handler)
+    [Anonymous Symbol]                       0x0800244c   Section        0  imu.o(.text.IMU_Init)
+    [Anonymous Symbol]                       0x08002550   Section        0  imu.o(.text.IMU_Update)
+    [Anonymous Symbol]                       0x0800256c   Section        0  gpio.o(.text.MX_GPIO_Init)
+    [Anonymous Symbol]                       0x0800263c   Section        0  spi.o(.text.MX_SPI1_Init)
+    [Anonymous Symbol]                       0x08002690   Section        0  tim.o(.text.MX_TIM6_Init)
+    [Anonymous Symbol]                       0x080026ec   Section        0  stm32f4xx_it.o(.text.MemManage_Handler)
+    [Anonymous Symbol]                       0x080026f0   Section        0  stm32f4xx_it.o(.text.NMI_Handler)
+    NVIC_EncodePriority                      0x080026f5   Thumb Code   108  stm32f4xx_hal_cortex.o(.text.NVIC_EncodePriority)
+    [Anonymous Symbol]                       0x080026f4   Section        0  stm32f4xx_hal_cortex.o(.text.NVIC_EncodePriority)
+    [Anonymous Symbol]                       0x08002760   Section        0  stm32f4xx_it.o(.text.PendSV_Handler)
+    SPI_EndRxTransaction                     0x08002765   Thumb Code   228  stm32f4xx_hal_spi.o(.text.SPI_EndRxTransaction)
+    [Anonymous Symbol]                       0x08002764   Section        0  stm32f4xx_hal_spi.o(.text.SPI_EndRxTransaction)
+    SPI_EndRxTxTransaction                   0x08002849   Thumb Code   204  stm32f4xx_hal_spi.o(.text.SPI_EndRxTxTransaction)
+    [Anonymous Symbol]                       0x08002848   Section        0  stm32f4xx_hal_spi.o(.text.SPI_EndRxTxTransaction)
+    SPI_WaitFlagStateUntilTimeout            0x08002915   Thumb Code   300  stm32f4xx_hal_spi.o(.text.SPI_WaitFlagStateUntilTimeout)
+    [Anonymous Symbol]                       0x08002914   Section        0  stm32f4xx_hal_spi.o(.text.SPI_WaitFlagStateUntilTimeout)
+    [Anonymous Symbol]                       0x08002a40   Section        0  stm32f4xx_it.o(.text.SVC_Handler)
+    SysTick_Config                           0x08002a45   Thumb Code    82  stm32f4xx_hal_cortex.o(.text.SysTick_Config)
+    [Anonymous Symbol]                       0x08002a44   Section        0  stm32f4xx_hal_cortex.o(.text.SysTick_Config)
+    [Anonymous Symbol]                       0x08002a98   Section        0  stm32f4xx_it.o(.text.SysTick_Handler)
+    [Anonymous Symbol]                       0x08002aa0   Section        0  main.o(.text.SystemClock_Config)
+    [Anonymous Symbol]                       0x08002b60   Section        0  system_stm32f4xx_1.o(.text.SystemInit)
+    [Anonymous Symbol]                       0x08002b74   Section        0  stm32f4xx_it.o(.text.TIM6_DAC_IRQHandler)
+    [Anonymous Symbol]                       0x08002b84   Section        0  stm32f4xx_hal_tim.o(.text.TIM_Base_SetConfig)
+    [Anonymous Symbol]                       0x08002d28   Section        0  stm32f4xx_it.o(.text.UsageFault_Handler)
+    IMU_ReadRaw(IMU*)                        0x08002d2d   Thumb Code    34  imu.o(.text._ZL11IMU_ReadRawP3IMU)
+    [Anonymous Symbol]                       0x08002d2c   Section        0  imu.o(.text._ZL11IMU_ReadRawP3IMU)
+    IMU_ApplyScale(IMU*)                     0x08002d51   Thumb Code    80  imu.o(.text._ZL14IMU_ApplyScaleP3IMU)
+    [Anonymous Symbol]                       0x08002d50   Section        0  imu.o(.text._ZL14IMU_ApplyScaleP3IMU)
+    IMU_RawToFloat(IMU*)                     0x08002da1   Thumb Code   122  imu.o(.text._ZL14IMU_RawToFloatP3IMU)
+    [Anonymous Symbol]                       0x08002da0   Section        0  imu.o(.text._ZL14IMU_RawToFloatP3IMU)
+    __NVIC_EnableIRQ                         0x08002e1d   Thumb Code    48  stm32f4xx_hal_cortex.o(.text.__NVIC_EnableIRQ)
+    [Anonymous Symbol]                       0x08002e1c   Section        0  stm32f4xx_hal_cortex.o(.text.__NVIC_EnableIRQ)
+    __NVIC_GetPriorityGrouping               0x08002e4d   Thumb Code    16  stm32f4xx_hal_cortex.o(.text.__NVIC_GetPriorityGrouping)
+    [Anonymous Symbol]                       0x08002e4c   Section        0  stm32f4xx_hal_cortex.o(.text.__NVIC_GetPriorityGrouping)
+    __NVIC_SetPriority                       0x08002e5d   Thumb Code    66  stm32f4xx_hal_cortex.o(.text.__NVIC_SetPriority)
+    [Anonymous Symbol]                       0x08002e5c   Section        0  stm32f4xx_hal_cortex.o(.text.__NVIC_SetPriority)
+    __NVIC_SetPriorityGrouping               0x08002ea1   Thumb Code    60  stm32f4xx_hal_cortex.o(.text.__NVIC_SetPriorityGrouping)
+    [Anonymous Symbol]                       0x08002ea0   Section        0  stm32f4xx_hal_cortex.o(.text.__NVIC_SetPriorityGrouping)
+    [Anonymous Symbol]                       0x08002edc   Section        0  bmi088.o(.text.bmi088_accel_read_reg)
+    [Anonymous Symbol]                       0x08002f1c   Section        0  bmi088.o(.text.bmi088_accel_write_single_reg)
+    [Anonymous Symbol]                       0x08002f4c   Section        0  bmi088.o(.text.bmi088_gyro_read_reg)
+    [Anonymous Symbol]                       0x08002f80   Section        0  bmi088.o(.text.bmi088_gyro_write_single_reg)
+    [Anonymous Symbol]                       0x08002fb0   Section        0  bmi088.o(.text.bmi088_init)
+    [Anonymous Symbol]                       0x08003004   Section        0  bmi088.o(.text.bmi088_read_byte)
+    [Anonymous Symbol]                       0x08003040   Section        0  bmi088.o(.text.bmi088_write_byte)
+    [Anonymous Symbol]                       0x08003078   Section        0  bmi088.o(.text.bmi088_write_reg)
+    [Anonymous Symbol]                       0x08003098   Section        0  main.o(.text.main)
+    $v0                                      0x08003102   Number         0  fpinit.o(x$fpl$fpinit)
+    x$fpl$fpinit                             0x08003102   Section       26  fpinit.o(x$fpl$fpinit)
     .bss                                     0x20000010   Section       96  libspace.o(.bss)
-    Heap_Mem                                 0x20000118   Data         512  startup_stm32f407xx.o(HEAP)
-    HEAP                                     0x20000118   Section      512  startup_stm32f407xx.o(HEAP)
-    Stack_Mem                                0x20000318   Data        1024  startup_stm32f407xx.o(STACK)
-    STACK                                    0x20000318   Section     1024  startup_stm32f407xx.o(STACK)
-    __initial_sp                             0x20000718   Data           0  startup_stm32f407xx.o(STACK)
+    Heap_Mem                                 0x20000148   Data         512  startup_stm32f407xx.o(HEAP)
+    HEAP                                     0x20000148   Section      512  startup_stm32f407xx.o(HEAP)
+    Stack_Mem                                0x20000348   Data        1024  startup_stm32f407xx.o(STACK)
+    STACK                                    0x20000348   Section     1024  startup_stm32f407xx.o(STACK)
+    __initial_sp                             0x20000748   Data           0  startup_stm32f407xx.o(STACK)
 
     Global Symbols
 
@@ -2322,48 +2349,54 @@ Image Symbol Table
     HAL_TIMEx_MasterConfigSynchronization    0x08001ed9   Thumb Code   290  stm32f4xx_hal_tim_ex.o(.text.HAL_TIMEx_MasterConfigSynchronization)
     HAL_TIM_Base_Init                        0x08001ffd   Thumb Code   156  stm32f4xx_hal_tim.o(.text.HAL_TIM_Base_Init)
     HAL_TIM_Base_MspInit                     0x08002099   Thumb Code    82  tim.o(.text.HAL_TIM_Base_MspInit)
-    HAL_TIM_IC_CaptureCallback               0x080020ed   Thumb Code     8  stm32f4xx_hal_tim.o(.text.HAL_TIM_IC_CaptureCallback)
-    HAL_TIM_IRQHandler                       0x080020f5   Thumb Code   538  stm32f4xx_hal_tim.o(.text.HAL_TIM_IRQHandler)
-    HAL_TIM_OC_DelayElapsedCallback          0x08002311   Thumb Code     8  stm32f4xx_hal_tim.o(.text.HAL_TIM_OC_DelayElapsedCallback)
-    HAL_TIM_PWM_PulseFinishedCallback        0x08002319   Thumb Code     8  stm32f4xx_hal_tim.o(.text.HAL_TIM_PWM_PulseFinishedCallback)
-    HAL_TIM_PeriodElapsedCallback            0x08002321   Thumb Code    46  callback.o(.text.HAL_TIM_PeriodElapsedCallback)
-    HAL_TIM_TriggerCallback                  0x08002351   Thumb Code     8  stm32f4xx_hal_tim.o(.text.HAL_TIM_TriggerCallback)
-    HardFault_Handler                        0x08002359   Thumb Code     4  stm32f4xx_it.o(.text.HardFault_Handler)
-    MX_GPIO_Init                             0x0800235d   Thumb Code   206  gpio.o(.text.MX_GPIO_Init)
-    MX_SPI1_Init                             0x0800242d   Thumb Code    82  spi.o(.text.MX_SPI1_Init)
-    MX_TIM6_Init                             0x08002481   Thumb Code    90  tim.o(.text.MX_TIM6_Init)
-    MemManage_Handler                        0x080024dd   Thumb Code     4  stm32f4xx_it.o(.text.MemManage_Handler)
-    NMI_Handler                              0x080024e1   Thumb Code     4  stm32f4xx_it.o(.text.NMI_Handler)
-    PendSV_Handler                           0x08002551   Thumb Code     2  stm32f4xx_it.o(.text.PendSV_Handler)
-    SVC_Handler                              0x08002831   Thumb Code     2  stm32f4xx_it.o(.text.SVC_Handler)
-    SysTick_Handler                          0x08002889   Thumb Code     8  stm32f4xx_it.o(.text.SysTick_Handler)
-    SystemClock_Config                       0x08002891   Thumb Code   190  main.o(.text.SystemClock_Config)
-    SystemInit                               0x08002951   Thumb Code    18  system_stm32f4xx_1.o(.text.SystemInit)
-    TIM6_DAC_IRQHandler                      0x08002965   Thumb Code    16  stm32f4xx_it.o(.text.TIM6_DAC_IRQHandler)
-    TIM_Base_SetConfig                       0x08002975   Thumb Code   420  stm32f4xx_hal_tim.o(.text.TIM_Base_SetConfig)
-    UsageFault_Handler                       0x08002b19   Thumb Code     4  stm32f4xx_it.o(.text.UsageFault_Handler)
-    bmi088_accel_read_reg                    0x08002bdd   Thumb Code    62  bmi088.o(.text.bmi088_accel_read_reg)
-    bmi088_init                              0x08002c1d   Thumb Code    84  bmi088.o(.text.bmi088_init)
-    bmi088_read_byte                         0x08002c71   Thumb Code    58  bmi088.o(.text.bmi088_read_byte)
-    bmi088_write_byte                        0x08002cad   Thumb Code    56  bmi088.o(.text.bmi088_write_byte)
-    bmi088_write_reg                         0x08002ce5   Thumb Code    32  bmi088.o(.text.bmi088_write_reg)
-    main                                     0x08002d05   Thumb Code    52  main.o(.text.main)
-    _fp_init                                 0x08002d39   Thumb Code    26  fpinit.o(x$fpl$fpinit)
-    __fplib_config_fpu_vfp                   0x08002d51   Thumb Code     0  fpinit.o(x$fpl$fpinit)
-    __fplib_config_pureend_doubles           0x08002d51   Thumb Code     0  fpinit.o(x$fpl$fpinit)
-    AHBPrescTable                            0x08002d52   Data          16  system_stm32f4xx_1.o(.rodata.AHBPrescTable)
-    Region$$Table$$Base                      0x08002d64   Number         0  anon$$obj.o(Region$$Table)
-    Region$$Table$$Limit                     0x08002d84   Number         0  anon$$obj.o(Region$$Table)
+    HAL_TIM_Base_Start_IT                    0x080020ed   Thumb Code   246  stm32f4xx_hal_tim.o(.text.HAL_TIM_Base_Start_IT)
+    HAL_TIM_IC_CaptureCallback               0x080021e5   Thumb Code     8  stm32f4xx_hal_tim.o(.text.HAL_TIM_IC_CaptureCallback)
+    HAL_TIM_IRQHandler                       0x080021ed   Thumb Code   538  stm32f4xx_hal_tim.o(.text.HAL_TIM_IRQHandler)
+    HAL_TIM_OC_DelayElapsedCallback          0x08002409   Thumb Code     8  stm32f4xx_hal_tim.o(.text.HAL_TIM_OC_DelayElapsedCallback)
+    HAL_TIM_PWM_PulseFinishedCallback        0x08002411   Thumb Code     8  stm32f4xx_hal_tim.o(.text.HAL_TIM_PWM_PulseFinishedCallback)
+    HAL_TIM_PeriodElapsedCallback            0x08002419   Thumb Code    40  callback.o(.text.HAL_TIM_PeriodElapsedCallback)
+    HAL_TIM_TriggerCallback                  0x08002441   Thumb Code     8  stm32f4xx_hal_tim.o(.text.HAL_TIM_TriggerCallback)
+    HardFault_Handler                        0x08002449   Thumb Code     4  stm32f4xx_it.o(.text.HardFault_Handler)
+    IMU_Init                                 0x0800244d   Thumb Code   258  imu.o(.text.IMU_Init)
+    IMU_Update                               0x08002551   Thumb Code    28  imu.o(.text.IMU_Update)
+    MX_GPIO_Init                             0x0800256d   Thumb Code   206  gpio.o(.text.MX_GPIO_Init)
+    MX_SPI1_Init                             0x0800263d   Thumb Code    82  spi.o(.text.MX_SPI1_Init)
+    MX_TIM6_Init                             0x08002691   Thumb Code    90  tim.o(.text.MX_TIM6_Init)
+    MemManage_Handler                        0x080026ed   Thumb Code     4  stm32f4xx_it.o(.text.MemManage_Handler)
+    NMI_Handler                              0x080026f1   Thumb Code     4  stm32f4xx_it.o(.text.NMI_Handler)
+    PendSV_Handler                           0x08002761   Thumb Code     2  stm32f4xx_it.o(.text.PendSV_Handler)
+    SVC_Handler                              0x08002a41   Thumb Code     2  stm32f4xx_it.o(.text.SVC_Handler)
+    SysTick_Handler                          0x08002a99   Thumb Code     8  stm32f4xx_it.o(.text.SysTick_Handler)
+    SystemClock_Config                       0x08002aa1   Thumb Code   190  main.o(.text.SystemClock_Config)
+    SystemInit                               0x08002b61   Thumb Code    18  system_stm32f4xx_1.o(.text.SystemInit)
+    TIM6_DAC_IRQHandler                      0x08002b75   Thumb Code    16  stm32f4xx_it.o(.text.TIM6_DAC_IRQHandler)
+    TIM_Base_SetConfig                       0x08002b85   Thumb Code   420  stm32f4xx_hal_tim.o(.text.TIM_Base_SetConfig)
+    UsageFault_Handler                       0x08002d29   Thumb Code     4  stm32f4xx_it.o(.text.UsageFault_Handler)
+    bmi088_accel_read_reg                    0x08002edd   Thumb Code    62  bmi088.o(.text.bmi088_accel_read_reg)
+    bmi088_accel_write_single_reg            0x08002f1d   Thumb Code    48  bmi088.o(.text.bmi088_accel_write_single_reg)
+    bmi088_gyro_read_reg                     0x08002f4d   Thumb Code    52  bmi088.o(.text.bmi088_gyro_read_reg)
+    bmi088_gyro_write_single_reg             0x08002f81   Thumb Code    48  bmi088.o(.text.bmi088_gyro_write_single_reg)
+    bmi088_init                              0x08002fb1   Thumb Code    84  bmi088.o(.text.bmi088_init)
+    bmi088_read_byte                         0x08003005   Thumb Code    58  bmi088.o(.text.bmi088_read_byte)
+    bmi088_write_byte                        0x08003041   Thumb Code    56  bmi088.o(.text.bmi088_write_byte)
+    bmi088_write_reg                         0x08003079   Thumb Code    32  bmi088.o(.text.bmi088_write_reg)
+    main                                     0x08003099   Thumb Code   106  main.o(.text.main)
+    _fp_init                                 0x08003103   Thumb Code    26  fpinit.o(x$fpl$fpinit)
+    __fplib_config_fpu_vfp                   0x0800311b   Thumb Code     0  fpinit.o(x$fpl$fpinit)
+    __fplib_config_pureend_doubles           0x0800311b   Thumb Code     0  fpinit.o(x$fpl$fpinit)
+    AHBPrescTable                            0x0800311c   Data          16  system_stm32f4xx_1.o(.rodata.AHBPrescTable)
+    Region$$Table$$Base                      0x0800312c   Number         0  anon$$obj.o(Region$$Table)
+    Region$$Table$$Limit                     0x0800314c   Number         0  anon$$obj.o(Region$$Table)
     SystemCoreClock                          0x20000000   Data           4  system_stm32f4xx_1.o(.data.SystemCoreClock)
     uwTickFreq                               0x20000004   Data           1  stm32f4xx_hal.o(.data.uwTickFreq)
     uwTickPrio                               0x20000008   Data           4  stm32f4xx_hal.o(.data.uwTickPrio)
     __libspace_start                         0x20000010   Data          96  libspace.o(.bss)
     __temporary_stack_top$libspace           0x20000070   Data           0  libspace.o(.bss)
-    acc_data                                 0x20000070   Data           1  callback.o(.bss.acc_data)
-    acc_test                                 0x20000071   Data           1  main.o(.bss.acc_test)
-    hspi1                                    0x20000074   Data          88  spi.o(.bss.hspi1)
-    htim6                                    0x200000cc   Data          72  tim.o(.bss.htim6)
-    uwTick                                   0x20000114   Data           4  stm32f4xx_hal.o(.bss.uwTick)
+    hspi1                                    0x20000070   Data          88  spi.o(.bss.hspi1)
+    htim6                                    0x200000c8   Data          72  tim.o(.bss.htim6)
+    imu_sensor                               0x20000110   Data          48  main.o(.bss.imu_sensor)
+    timIT                                    0x20000140   Data           1  main.o(.bss.timIT)
+    uwTick                                   0x20000144   Data           4  stm32f4xx_hal.o(.bss.uwTick)
 
 
 
@@ -2373,71 +2406,71 @@ Memory Map of the image
 
   Image Entry point : 0x08000189
 
-  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x00002d98, Max: 0x00100000, ABSOLUTE)
+  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x00003160, Max: 0x00100000, ABSOLUTE)
 
-    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x00002d84, Max: 0x00100000, ABSOLUTE)
+    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x0000314c, Max: 0x00100000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
     0x08000000   0x08000000   0x00000188   Data   RO            3    RESET               startup_stm32f407xx.o
-    0x08000188   0x08000188   0x00000008   Code   RO         1052  * !!!main             c_w.l(__main.o)
-    0x08000190   0x08000190   0x00000034   Code   RO         1227    !!!scatter          c_w.l(__scatter.o)
-    0x080001c4   0x080001c4   0x0000001a   Code   RO         1229    !!handler_copy      c_w.l(__scatter_copy.o)
+    0x08000188   0x08000188   0x00000008   Code   RO         1067  * !!!main             c_w.l(__main.o)
+    0x08000190   0x08000190   0x00000034   Code   RO         1242    !!!scatter          c_w.l(__scatter.o)
+    0x080001c4   0x080001c4   0x0000001a   Code   RO         1244    !!handler_copy      c_w.l(__scatter_copy.o)
     0x080001de   0x080001de   0x00000002   PAD
-    0x080001e0   0x080001e0   0x0000001c   Code   RO         1231    !!handler_zi        c_w.l(__scatter_zi.o)
-    0x080001fc   0x080001fc   0x00000002   Code   RO         1089    .ARM.Collect$$libinit$$00000000  c_w.l(libinit.o)
-    0x080001fe   0x080001fe   0x00000004   Code   RO         1101    .ARM.Collect$$libinit$$00000001  c_w.l(libinit2.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         1104    .ARM.Collect$$libinit$$00000004  c_w.l(libinit2.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         1106    .ARM.Collect$$libinit$$00000006  c_w.l(libinit2.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         1109    .ARM.Collect$$libinit$$0000000C  c_w.l(libinit2.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         1111    .ARM.Collect$$libinit$$0000000E  c_w.l(libinit2.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         1113    .ARM.Collect$$libinit$$00000010  c_w.l(libinit2.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         1116    .ARM.Collect$$libinit$$00000013  c_w.l(libinit2.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         1118    .ARM.Collect$$libinit$$00000015  c_w.l(libinit2.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         1120    .ARM.Collect$$libinit$$00000017  c_w.l(libinit2.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         1122    .ARM.Collect$$libinit$$00000019  c_w.l(libinit2.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         1124    .ARM.Collect$$libinit$$0000001B  c_w.l(libinit2.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         1126    .ARM.Collect$$libinit$$0000001D  c_w.l(libinit2.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         1128    .ARM.Collect$$libinit$$0000001F  c_w.l(libinit2.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         1130    .ARM.Collect$$libinit$$00000021  c_w.l(libinit2.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         1132    .ARM.Collect$$libinit$$00000023  c_w.l(libinit2.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         1134    .ARM.Collect$$libinit$$00000025  c_w.l(libinit2.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         1136    .ARM.Collect$$libinit$$00000027  c_w.l(libinit2.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         1140    .ARM.Collect$$libinit$$0000002E  c_w.l(libinit2.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         1142    .ARM.Collect$$libinit$$00000030  c_w.l(libinit2.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         1144    .ARM.Collect$$libinit$$00000032  c_w.l(libinit2.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         1146    .ARM.Collect$$libinit$$00000034  c_w.l(libinit2.o)
-    0x08000202   0x08000202   0x00000002   Code   RO         1147    .ARM.Collect$$libinit$$00000035  c_w.l(libinit2.o)
-    0x08000204   0x08000204   0x00000002   Code   RO         1182    .ARM.Collect$$libshutdown$$00000000  c_w.l(libshutdown.o)
-    0x08000206   0x08000206   0x00000000   Code   RO         1210    .ARM.Collect$$libshutdown$$00000002  c_w.l(libshutdown2.o)
-    0x08000206   0x08000206   0x00000000   Code   RO         1212    .ARM.Collect$$libshutdown$$00000004  c_w.l(libshutdown2.o)
-    0x08000206   0x08000206   0x00000000   Code   RO         1215    .ARM.Collect$$libshutdown$$00000007  c_w.l(libshutdown2.o)
-    0x08000206   0x08000206   0x00000000   Code   RO         1218    .ARM.Collect$$libshutdown$$0000000A  c_w.l(libshutdown2.o)
-    0x08000206   0x08000206   0x00000000   Code   RO         1220    .ARM.Collect$$libshutdown$$0000000C  c_w.l(libshutdown2.o)
-    0x08000206   0x08000206   0x00000000   Code   RO         1223    .ARM.Collect$$libshutdown$$0000000F  c_w.l(libshutdown2.o)
-    0x08000206   0x08000206   0x00000002   Code   RO         1224    .ARM.Collect$$libshutdown$$00000010  c_w.l(libshutdown2.o)
-    0x08000208   0x08000208   0x00000000   Code   RO         1054    .ARM.Collect$$rtentry$$00000000  c_w.l(__rtentry.o)
-    0x08000208   0x08000208   0x00000000   Code   RO         1060    .ARM.Collect$$rtentry$$00000002  c_w.l(__rtentry2.o)
-    0x08000208   0x08000208   0x00000006   Code   RO         1072    .ARM.Collect$$rtentry$$00000004  c_w.l(__rtentry4.o)
-    0x0800020e   0x0800020e   0x00000000   Code   RO         1062    .ARM.Collect$$rtentry$$00000009  c_w.l(__rtentry2.o)
-    0x0800020e   0x0800020e   0x00000004   Code   RO         1063    .ARM.Collect$$rtentry$$0000000A  c_w.l(__rtentry2.o)
-    0x08000212   0x08000212   0x00000000   Code   RO         1065    .ARM.Collect$$rtentry$$0000000C  c_w.l(__rtentry2.o)
-    0x08000212   0x08000212   0x00000008   Code   RO         1066    .ARM.Collect$$rtentry$$0000000D  c_w.l(__rtentry2.o)
-    0x0800021a   0x0800021a   0x00000002   Code   RO         1093    .ARM.Collect$$rtexit$$00000000  c_w.l(rtexit.o)
-    0x0800021c   0x0800021c   0x00000000   Code   RO         1153    .ARM.Collect$$rtexit$$00000002  c_w.l(rtexit2.o)
-    0x0800021c   0x0800021c   0x00000004   Code   RO         1154    .ARM.Collect$$rtexit$$00000003  c_w.l(rtexit2.o)
-    0x08000220   0x08000220   0x00000006   Code   RO         1155    .ARM.Collect$$rtexit$$00000004  c_w.l(rtexit2.o)
+    0x080001e0   0x080001e0   0x0000001c   Code   RO         1246    !!handler_zi        c_w.l(__scatter_zi.o)
+    0x080001fc   0x080001fc   0x00000002   Code   RO         1104    .ARM.Collect$$libinit$$00000000  c_w.l(libinit.o)
+    0x080001fe   0x080001fe   0x00000004   Code   RO         1116    .ARM.Collect$$libinit$$00000001  c_w.l(libinit2.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         1119    .ARM.Collect$$libinit$$00000004  c_w.l(libinit2.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         1121    .ARM.Collect$$libinit$$00000006  c_w.l(libinit2.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         1124    .ARM.Collect$$libinit$$0000000C  c_w.l(libinit2.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         1126    .ARM.Collect$$libinit$$0000000E  c_w.l(libinit2.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         1128    .ARM.Collect$$libinit$$00000010  c_w.l(libinit2.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         1131    .ARM.Collect$$libinit$$00000013  c_w.l(libinit2.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         1133    .ARM.Collect$$libinit$$00000015  c_w.l(libinit2.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         1135    .ARM.Collect$$libinit$$00000017  c_w.l(libinit2.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         1137    .ARM.Collect$$libinit$$00000019  c_w.l(libinit2.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         1139    .ARM.Collect$$libinit$$0000001B  c_w.l(libinit2.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         1141    .ARM.Collect$$libinit$$0000001D  c_w.l(libinit2.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         1143    .ARM.Collect$$libinit$$0000001F  c_w.l(libinit2.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         1145    .ARM.Collect$$libinit$$00000021  c_w.l(libinit2.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         1147    .ARM.Collect$$libinit$$00000023  c_w.l(libinit2.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         1149    .ARM.Collect$$libinit$$00000025  c_w.l(libinit2.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         1151    .ARM.Collect$$libinit$$00000027  c_w.l(libinit2.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         1155    .ARM.Collect$$libinit$$0000002E  c_w.l(libinit2.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         1157    .ARM.Collect$$libinit$$00000030  c_w.l(libinit2.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         1159    .ARM.Collect$$libinit$$00000032  c_w.l(libinit2.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         1161    .ARM.Collect$$libinit$$00000034  c_w.l(libinit2.o)
+    0x08000202   0x08000202   0x00000002   Code   RO         1162    .ARM.Collect$$libinit$$00000035  c_w.l(libinit2.o)
+    0x08000204   0x08000204   0x00000002   Code   RO         1197    .ARM.Collect$$libshutdown$$00000000  c_w.l(libshutdown.o)
+    0x08000206   0x08000206   0x00000000   Code   RO         1225    .ARM.Collect$$libshutdown$$00000002  c_w.l(libshutdown2.o)
+    0x08000206   0x08000206   0x00000000   Code   RO         1227    .ARM.Collect$$libshutdown$$00000004  c_w.l(libshutdown2.o)
+    0x08000206   0x08000206   0x00000000   Code   RO         1230    .ARM.Collect$$libshutdown$$00000007  c_w.l(libshutdown2.o)
+    0x08000206   0x08000206   0x00000000   Code   RO         1233    .ARM.Collect$$libshutdown$$0000000A  c_w.l(libshutdown2.o)
+    0x08000206   0x08000206   0x00000000   Code   RO         1235    .ARM.Collect$$libshutdown$$0000000C  c_w.l(libshutdown2.o)
+    0x08000206   0x08000206   0x00000000   Code   RO         1238    .ARM.Collect$$libshutdown$$0000000F  c_w.l(libshutdown2.o)
+    0x08000206   0x08000206   0x00000002   Code   RO         1239    .ARM.Collect$$libshutdown$$00000010  c_w.l(libshutdown2.o)
+    0x08000208   0x08000208   0x00000000   Code   RO         1069    .ARM.Collect$$rtentry$$00000000  c_w.l(__rtentry.o)
+    0x08000208   0x08000208   0x00000000   Code   RO         1075    .ARM.Collect$$rtentry$$00000002  c_w.l(__rtentry2.o)
+    0x08000208   0x08000208   0x00000006   Code   RO         1087    .ARM.Collect$$rtentry$$00000004  c_w.l(__rtentry4.o)
+    0x0800020e   0x0800020e   0x00000000   Code   RO         1077    .ARM.Collect$$rtentry$$00000009  c_w.l(__rtentry2.o)
+    0x0800020e   0x0800020e   0x00000004   Code   RO         1078    .ARM.Collect$$rtentry$$0000000A  c_w.l(__rtentry2.o)
+    0x08000212   0x08000212   0x00000000   Code   RO         1080    .ARM.Collect$$rtentry$$0000000C  c_w.l(__rtentry2.o)
+    0x08000212   0x08000212   0x00000008   Code   RO         1081    .ARM.Collect$$rtentry$$0000000D  c_w.l(__rtentry2.o)
+    0x0800021a   0x0800021a   0x00000002   Code   RO         1108    .ARM.Collect$$rtexit$$00000000  c_w.l(rtexit.o)
+    0x0800021c   0x0800021c   0x00000000   Code   RO         1168    .ARM.Collect$$rtexit$$00000002  c_w.l(rtexit2.o)
+    0x0800021c   0x0800021c   0x00000004   Code   RO         1169    .ARM.Collect$$rtexit$$00000003  c_w.l(rtexit2.o)
+    0x08000220   0x08000220   0x00000006   Code   RO         1170    .ARM.Collect$$rtexit$$00000004  c_w.l(rtexit2.o)
     0x08000226   0x08000226   0x00000002   PAD
     0x08000228   0x08000228   0x00000040   Code   RO            4    .text               startup_stm32f407xx.o
-    0x08000268   0x08000268   0x000000f0   Code   RO         1046    .text               c_w.l(lludivv7m.o)
-    0x08000358   0x08000358   0x0000004e   Code   RO         1048    .text               c_w.l(rt_memclr_w.o)
-    0x080003a6   0x080003a6   0x00000006   Code   RO         1050    .text               c_w.l(heapauxi.o)
-    0x080003ac   0x080003ac   0x0000004a   Code   RO         1076    .text               c_w.l(sys_stackheap_outer.o)
-    0x080003f6   0x080003f6   0x00000012   Code   RO         1078    .text               c_w.l(exit.o)
-    0x08000408   0x08000408   0x00000008   Code   RO         1090    .text               c_w.l(libspace.o)
-    0x08000410   0x08000410   0x0000000c   Code   RO         1148    .text               c_w.l(sys_exit.o)
-    0x0800041c   0x0800041c   0x00000002   Code   RO         1171    .text               c_w.l(use_no_semi.o)
-    0x0800041e   0x0800041e   0x00000000   Code   RO         1173    .text               c_w.l(indicate_semi.o)
+    0x08000268   0x08000268   0x000000f0   Code   RO         1061    .text               c_w.l(lludivv7m.o)
+    0x08000358   0x08000358   0x0000004e   Code   RO         1063    .text               c_w.l(rt_memclr_w.o)
+    0x080003a6   0x080003a6   0x00000006   Code   RO         1065    .text               c_w.l(heapauxi.o)
+    0x080003ac   0x080003ac   0x0000004a   Code   RO         1091    .text               c_w.l(sys_stackheap_outer.o)
+    0x080003f6   0x080003f6   0x00000012   Code   RO         1093    .text               c_w.l(exit.o)
+    0x08000408   0x08000408   0x00000008   Code   RO         1105    .text               c_w.l(libspace.o)
+    0x08000410   0x08000410   0x0000000c   Code   RO         1163    .text               c_w.l(sys_exit.o)
+    0x0800041c   0x0800041c   0x00000002   Code   RO         1186    .text               c_w.l(use_no_semi.o)
+    0x0800041e   0x0800041e   0x00000000   Code   RO         1188    .text               c_w.l(indicate_semi.o)
     0x0800041e   0x0800041e   0x00000002   PAD
     0x08000420   0x08000420   0x00000012   Code   RO           19    .text.BMI088_ACCEL_NS_H  bmi088.o
     0x08000432   0x08000432   0x00000002   PAD
@@ -2445,128 +2478,139 @@ Memory Map of the image
     0x08000446   0x08000446   0x00000002   PAD
     0x08000448   0x08000448   0x00000014   Code   RO           23    .text.BMI088_GYRO_NS_H  bmi088.o
     0x0800045c   0x0800045c   0x00000014   Code   RO           21    .text.BMI088_GYRO_NS_L  bmi088.o
-    0x08000470   0x08000470   0x00000004   Code   RO          111    .text.BusFault_Handler  stm32f4xx_it.o
-    0x08000474   0x08000474   0x00000002   Code   RO          117    .text.DebugMon_Handler  stm32f4xx_it.o
+    0x08000470   0x08000470   0x00000004   Code   RO          126    .text.BusFault_Handler  stm32f4xx_it.o
+    0x08000474   0x08000474   0x00000002   Code   RO          132    .text.DebugMon_Handler  stm32f4xx_it.o
     0x08000476   0x08000476   0x00000002   PAD
-    0x08000478   0x08000478   0x00000006   Code   RO           58    .text.Error_Handler  main.o
+    0x08000478   0x08000478   0x00000006   Code   RO           71    .text.Error_Handler  main.o
     0x0800047e   0x0800047e   0x00000002   PAD
-    0x08000480   0x08000480   0x00000042   Code   RO          626    .text.HAL_Delay     stm32f4xx_hal.o
+    0x08000480   0x08000480   0x00000042   Code   RO          641    .text.HAL_Delay     stm32f4xx_hal.o
     0x080004c2   0x080004c2   0x00000002   PAD
-    0x080004c4   0x080004c4   0x000003b6   Code   RO          393    .text.HAL_GPIO_Init  stm32f4xx_hal_gpio.o
+    0x080004c4   0x080004c4   0x000003b6   Code   RO          408    .text.HAL_GPIO_Init  stm32f4xx_hal_gpio.o
     0x0800087a   0x0800087a   0x00000002   PAD
-    0x0800087c   0x0800087c   0x0000002e   Code   RO          399    .text.HAL_GPIO_WritePin  stm32f4xx_hal_gpio.o
+    0x0800087c   0x0800087c   0x0000002e   Code   RO          414    .text.HAL_GPIO_WritePin  stm32f4xx_hal_gpio.o
     0x080008aa   0x080008aa   0x00000002   PAD
-    0x080008ac   0x080008ac   0x0000000c   Code   RO          618    .text.HAL_GetTick   stm32f4xx_hal.o
-    0x080008b8   0x080008b8   0x0000001a   Code   RO          616    .text.HAL_IncTick   stm32f4xx_hal.o
+    0x080008ac   0x080008ac   0x0000000c   Code   RO          633    .text.HAL_GetTick   stm32f4xx_hal.o
+    0x080008b8   0x080008b8   0x0000001a   Code   RO          631    .text.HAL_IncTick   stm32f4xx_hal.o
     0x080008d2   0x080008d2   0x00000002   PAD
-    0x080008d4   0x080008d4   0x00000036   Code   RO          606    .text.HAL_Init      stm32f4xx_hal.o
+    0x080008d4   0x080008d4   0x00000036   Code   RO          621    .text.HAL_Init      stm32f4xx_hal.o
     0x0800090a   0x0800090a   0x00000002   PAD
-    0x0800090c   0x0800090c   0x00000070   Code   RO          608    .text.HAL_InitTick  stm32f4xx_hal.o
-    0x0800097c   0x0800097c   0x0000004a   Code   RO          132    .text.HAL_MspInit   stm32f4xx_hal_msp.o
+    0x0800090c   0x0800090c   0x00000070   Code   RO          623    .text.HAL_InitTick  stm32f4xx_hal.o
+    0x0800097c   0x0800097c   0x0000004a   Code   RO          147    .text.HAL_MspInit   stm32f4xx_hal_msp.o
     0x080009c6   0x080009c6   0x00000002   PAD
-    0x080009c8   0x080009c8   0x00000014   Code   RO          541    .text.HAL_NVIC_EnableIRQ  stm32f4xx_hal_cortex.o
-    0x080009dc   0x080009dc   0x00000032   Code   RO          533    .text.HAL_NVIC_SetPriority  stm32f4xx_hal_cortex.o
+    0x080009c8   0x080009c8   0x00000014   Code   RO          556    .text.HAL_NVIC_EnableIRQ  stm32f4xx_hal_cortex.o
+    0x080009dc   0x080009dc   0x00000032   Code   RO          548    .text.HAL_NVIC_SetPriority  stm32f4xx_hal_cortex.o
     0x08000a0e   0x08000a0e   0x00000002   PAD
-    0x08000a10   0x08000a10   0x00000010   Code   RO          529    .text.HAL_NVIC_SetPriorityGrouping  stm32f4xx_hal_cortex.o
-    0x08000a20   0x08000a20   0x00000262   Code   RO          261    .text.HAL_RCC_ClockConfig  stm32f4xx_hal_rcc.o
+    0x08000a10   0x08000a10   0x00000010   Code   RO          544    .text.HAL_NVIC_SetPriorityGrouping  stm32f4xx_hal_cortex.o
+    0x08000a20   0x08000a20   0x00000262   Code   RO          276    .text.HAL_RCC_ClockConfig  stm32f4xx_hal_rcc.o
     0x08000c82   0x08000c82   0x00000002   PAD
-    0x08000c84   0x08000c84   0x000000e6   Code   RO          263    .text.HAL_RCC_GetSysClockFreq  stm32f4xx_hal_rcc.o
+    0x08000c84   0x08000c84   0x000000e6   Code   RO          278    .text.HAL_RCC_GetSysClockFreq  stm32f4xx_hal_rcc.o
     0x08000d6a   0x08000d6a   0x00000002   PAD
-    0x08000d6c   0x08000d6c   0x000006be   Code   RO          259    .text.HAL_RCC_OscConfig  stm32f4xx_hal_rcc.o
+    0x08000d6c   0x08000d6c   0x000006be   Code   RO          274    .text.HAL_RCC_OscConfig  stm32f4xx_hal_rcc.o
     0x0800142a   0x0800142a   0x00000002   PAD
-    0x0800142c   0x0800142c   0x0000000e   Code   RO          238    .text.HAL_SPI_GetState  stm32f4xx_hal_spi.o
+    0x0800142c   0x0800142c   0x0000000e   Code   RO          253    .text.HAL_SPI_GetState  stm32f4xx_hal_spi.o
     0x0800143a   0x0800143a   0x00000002   PAD
-    0x0800143c   0x0800143c   0x00000100   Code   RO          140    .text.HAL_SPI_Init  stm32f4xx_hal_spi.o
-    0x0800153c   0x0800153c   0x000000e4   Code   RO           79    .text.HAL_SPI_MspInit  spi.o
-    0x08001620   0x08001620   0x0000024e   Code   RO          152    .text.HAL_SPI_Receive  stm32f4xx_hal_spi.o
+    0x0800143c   0x0800143c   0x00000100   Code   RO          155    .text.HAL_SPI_Init  stm32f4xx_hal_spi.o
+    0x0800153c   0x0800153c   0x000000e4   Code   RO           94    .text.HAL_SPI_MspInit  spi.o
+    0x08001620   0x08001620   0x0000024e   Code   RO          167    .text.HAL_SPI_Receive  stm32f4xx_hal_spi.o
     0x0800186e   0x0800186e   0x00000002   PAD
-    0x08001870   0x08001870   0x000002a2   Code   RO          148    .text.HAL_SPI_Transmit  stm32f4xx_hal_spi.o
+    0x08001870   0x08001870   0x000002a2   Code   RO          163    .text.HAL_SPI_Transmit  stm32f4xx_hal_spi.o
     0x08001b12   0x08001b12   0x00000002   PAD
-    0x08001b14   0x08001b14   0x000003a2   Code   RO          154    .text.HAL_SPI_TransmitReceive  stm32f4xx_hal_spi.o
+    0x08001b14   0x08001b14   0x000003a2   Code   RO          169    .text.HAL_SPI_TransmitReceive  stm32f4xx_hal_spi.o
     0x08001eb6   0x08001eb6   0x00000002   PAD
-    0x08001eb8   0x08001eb8   0x00000010   Code   RO          553    .text.HAL_SYSTICK_Config  stm32f4xx_hal_cortex.o
-    0x08001ec8   0x08001ec8   0x00000008   Code   RO         1018    .text.HAL_TIMEx_BreakCallback  stm32f4xx_hal_tim_ex.o
-    0x08001ed0   0x08001ed0   0x00000008   Code   RO         1014    .text.HAL_TIMEx_CommutCallback  stm32f4xx_hal_tim_ex.o
-    0x08001ed8   0x08001ed8   0x00000122   Code   RO         1008    .text.HAL_TIMEx_MasterConfigSynchronization  stm32f4xx_hal_tim_ex.o
+    0x08001eb8   0x08001eb8   0x00000010   Code   RO          568    .text.HAL_SYSTICK_Config  stm32f4xx_hal_cortex.o
+    0x08001ec8   0x08001ec8   0x00000008   Code   RO         1033    .text.HAL_TIMEx_BreakCallback  stm32f4xx_hal_tim_ex.o
+    0x08001ed0   0x08001ed0   0x00000008   Code   RO         1029    .text.HAL_TIMEx_CommutCallback  stm32f4xx_hal_tim_ex.o
+    0x08001ed8   0x08001ed8   0x00000122   Code   RO         1023    .text.HAL_TIMEx_MasterConfigSynchronization  stm32f4xx_hal_tim_ex.o
     0x08001ffa   0x08001ffa   0x00000002   PAD
-    0x08001ffc   0x08001ffc   0x0000009c   Code   RO          695    .text.HAL_TIM_Base_Init  stm32f4xx_hal_tim.o
-    0x08002098   0x08002098   0x00000052   Code   RO           93    .text.HAL_TIM_Base_MspInit  tim.o
+    0x08001ffc   0x08001ffc   0x0000009c   Code   RO          710    .text.HAL_TIM_Base_Init  stm32f4xx_hal_tim.o
+    0x08002098   0x08002098   0x00000052   Code   RO          108    .text.HAL_TIM_Base_MspInit  tim.o
     0x080020ea   0x080020ea   0x00000002   PAD
-    0x080020ec   0x080020ec   0x00000008   Code   RO          831    .text.HAL_TIM_IC_CaptureCallback  stm32f4xx_hal_tim.o
-    0x080020f4   0x080020f4   0x0000021a   Code   RO          829    .text.HAL_TIM_IRQHandler  stm32f4xx_hal_tim.o
-    0x0800230e   0x0800230e   0x00000002   PAD
-    0x08002310   0x08002310   0x00000008   Code   RO          833    .text.HAL_TIM_OC_DelayElapsedCallback  stm32f4xx_hal_tim.o
-    0x08002318   0x08002318   0x00000008   Code   RO          835    .text.HAL_TIM_PWM_PulseFinishedCallback  stm32f4xx_hal_tim.o
-    0x08002320   0x08002320   0x0000002e   Code   RO           42    .text.HAL_TIM_PeriodElapsedCallback  callback.o
-    0x0800234e   0x0800234e   0x00000002   PAD
-    0x08002350   0x08002350   0x00000008   Code   RO          839    .text.HAL_TIM_TriggerCallback  stm32f4xx_hal_tim.o
-    0x08002358   0x08002358   0x00000004   Code   RO          107    .text.HardFault_Handler  stm32f4xx_it.o
-    0x0800235c   0x0800235c   0x000000ce   Code   RO           69    .text.MX_GPIO_Init  gpio.o
-    0x0800242a   0x0800242a   0x00000002   PAD
-    0x0800242c   0x0800242c   0x00000052   Code   RO           77    .text.MX_SPI1_Init  spi.o
-    0x0800247e   0x0800247e   0x00000002   PAD
-    0x08002480   0x08002480   0x0000005a   Code   RO           91    .text.MX_TIM6_Init  tim.o
-    0x080024da   0x080024da   0x00000002   PAD
-    0x080024dc   0x080024dc   0x00000004   Code   RO          109    .text.MemManage_Handler  stm32f4xx_it.o
-    0x080024e0   0x080024e0   0x00000004   Code   RO          105    .text.NMI_Handler   stm32f4xx_it.o
-    0x080024e4   0x080024e4   0x0000006c   Code   RO          539    .text.NVIC_EncodePriority  stm32f4xx_hal_cortex.o
-    0x08002550   0x08002550   0x00000002   Code   RO          119    .text.PendSV_Handler  stm32f4xx_it.o
-    0x08002552   0x08002552   0x00000002   PAD
-    0x08002554   0x08002554   0x000000e4   Code   RO          156    .text.SPI_EndRxTransaction  stm32f4xx_hal_spi.o
-    0x08002638   0x08002638   0x000000cc   Code   RO          150    .text.SPI_EndRxTxTransaction  stm32f4xx_hal_spi.o
-    0x08002704   0x08002704   0x0000012c   Code   RO          248    .text.SPI_WaitFlagStateUntilTimeout  stm32f4xx_hal_spi.o
-    0x08002830   0x08002830   0x00000002   Code   RO          115    .text.SVC_Handler   stm32f4xx_it.o
-    0x08002832   0x08002832   0x00000002   PAD
-    0x08002834   0x08002834   0x00000052   Code   RO          555    .text.SysTick_Config  stm32f4xx_hal_cortex.o
-    0x08002886   0x08002886   0x00000002   PAD
-    0x08002888   0x08002888   0x00000008   Code   RO          121    .text.SysTick_Handler  stm32f4xx_it.o
-    0x08002890   0x08002890   0x000000be   Code   RO           56    .text.SystemClock_Config  main.o
-    0x0800294e   0x0800294e   0x00000002   PAD
-    0x08002950   0x08002950   0x00000012   Code   RO         1031    .text.SystemInit    system_stm32f4xx_1.o
-    0x08002962   0x08002962   0x00000002   PAD
-    0x08002964   0x08002964   0x00000010   Code   RO          123    .text.TIM6_DAC_IRQHandler  stm32f4xx_it.o
-    0x08002974   0x08002974   0x000001a4   Code   RO          699    .text.TIM_Base_SetConfig  stm32f4xx_hal_tim.o
-    0x08002b18   0x08002b18   0x00000004   Code   RO          113    .text.UsageFault_Handler  stm32f4xx_it.o
-    0x08002b1c   0x08002b1c   0x00000030   Code   RO          543    .text.__NVIC_EnableIRQ  stm32f4xx_hal_cortex.o
-    0x08002b4c   0x08002b4c   0x00000010   Code   RO          535    .text.__NVIC_GetPriorityGrouping  stm32f4xx_hal_cortex.o
-    0x08002b5c   0x08002b5c   0x00000042   Code   RO          537    .text.__NVIC_SetPriority  stm32f4xx_hal_cortex.o
-    0x08002b9e   0x08002b9e   0x00000002   PAD
-    0x08002ba0   0x08002ba0   0x0000003c   Code   RO          531    .text.__NVIC_SetPriorityGrouping  stm32f4xx_hal_cortex.o
-    0x08002bdc   0x08002bdc   0x0000003e   Code   RO           27    .text.bmi088_accel_read_reg  bmi088.o
-    0x08002c1a   0x08002c1a   0x00000002   PAD
-    0x08002c1c   0x08002c1c   0x00000054   Code   RO           33    .text.bmi088_init   bmi088.o
-    0x08002c70   0x08002c70   0x0000003a   Code   RO           13    .text.bmi088_read_byte  bmi088.o
-    0x08002caa   0x08002caa   0x00000002   PAD
-    0x08002cac   0x08002cac   0x00000038   Code   RO           11    .text.bmi088_write_byte  bmi088.o
-    0x08002ce4   0x08002ce4   0x00000020   Code   RO           15    .text.bmi088_write_reg  bmi088.o
-    0x08002d04   0x08002d04   0x00000034   Code   RO           54    .text.main          main.o
-    0x08002d38   0x08002d38   0x0000001a   Code   RO         1165    x$fpl$fpinit        fz_wm.l(fpinit.o)
-    0x08002d52   0x08002d52   0x00000010   Data   RO         1036    .rodata.AHBPrescTable  system_stm32f4xx_1.o
-    0x08002d62   0x08002d62   0x00000002   PAD
-    0x08002d64   0x08002d64   0x00000020   Data   RO         1226    Region$$Table       anon$$obj.o
+    0x080020ec   0x080020ec   0x000000f6   Code   RO          724    .text.HAL_TIM_Base_Start_IT  stm32f4xx_hal_tim.o
+    0x080021e2   0x080021e2   0x00000002   PAD
+    0x080021e4   0x080021e4   0x00000008   Code   RO          846    .text.HAL_TIM_IC_CaptureCallback  stm32f4xx_hal_tim.o
+    0x080021ec   0x080021ec   0x0000021a   Code   RO          844    .text.HAL_TIM_IRQHandler  stm32f4xx_hal_tim.o
+    0x08002406   0x08002406   0x00000002   PAD
+    0x08002408   0x08002408   0x00000008   Code   RO          848    .text.HAL_TIM_OC_DelayElapsedCallback  stm32f4xx_hal_tim.o
+    0x08002410   0x08002410   0x00000008   Code   RO          850    .text.HAL_TIM_PWM_PulseFinishedCallback  stm32f4xx_hal_tim.o
+    0x08002418   0x08002418   0x00000028   Code   RO           42    .text.HAL_TIM_PeriodElapsedCallback  callback.o
+    0x08002440   0x08002440   0x00000008   Code   RO          854    .text.HAL_TIM_TriggerCallback  stm32f4xx_hal_tim.o
+    0x08002448   0x08002448   0x00000004   Code   RO          122    .text.HardFault_Handler  stm32f4xx_it.o
+    0x0800244c   0x0800244c   0x00000102   Code   RO           50    .text.IMU_Init      imu.o
+    0x0800254e   0x0800254e   0x00000002   PAD
+    0x08002550   0x08002550   0x0000001c   Code   RO           52    .text.IMU_Update    imu.o
+    0x0800256c   0x0800256c   0x000000ce   Code   RO           84    .text.MX_GPIO_Init  gpio.o
+    0x0800263a   0x0800263a   0x00000002   PAD
+    0x0800263c   0x0800263c   0x00000052   Code   RO           92    .text.MX_SPI1_Init  spi.o
+    0x0800268e   0x0800268e   0x00000002   PAD
+    0x08002690   0x08002690   0x0000005a   Code   RO          106    .text.MX_TIM6_Init  tim.o
+    0x080026ea   0x080026ea   0x00000002   PAD
+    0x080026ec   0x080026ec   0x00000004   Code   RO          124    .text.MemManage_Handler  stm32f4xx_it.o
+    0x080026f0   0x080026f0   0x00000004   Code   RO          120    .text.NMI_Handler   stm32f4xx_it.o
+    0x080026f4   0x080026f4   0x0000006c   Code   RO          554    .text.NVIC_EncodePriority  stm32f4xx_hal_cortex.o
+    0x08002760   0x08002760   0x00000002   Code   RO          134    .text.PendSV_Handler  stm32f4xx_it.o
+    0x08002762   0x08002762   0x00000002   PAD
+    0x08002764   0x08002764   0x000000e4   Code   RO          171    .text.SPI_EndRxTransaction  stm32f4xx_hal_spi.o
+    0x08002848   0x08002848   0x000000cc   Code   RO          165    .text.SPI_EndRxTxTransaction  stm32f4xx_hal_spi.o
+    0x08002914   0x08002914   0x0000012c   Code   RO          263    .text.SPI_WaitFlagStateUntilTimeout  stm32f4xx_hal_spi.o
+    0x08002a40   0x08002a40   0x00000002   Code   RO          130    .text.SVC_Handler   stm32f4xx_it.o
+    0x08002a42   0x08002a42   0x00000002   PAD
+    0x08002a44   0x08002a44   0x00000052   Code   RO          570    .text.SysTick_Config  stm32f4xx_hal_cortex.o
+    0x08002a96   0x08002a96   0x00000002   PAD
+    0x08002a98   0x08002a98   0x00000008   Code   RO          136    .text.SysTick_Handler  stm32f4xx_it.o
+    0x08002aa0   0x08002aa0   0x000000be   Code   RO           69    .text.SystemClock_Config  main.o
+    0x08002b5e   0x08002b5e   0x00000002   PAD
+    0x08002b60   0x08002b60   0x00000012   Code   RO         1046    .text.SystemInit    system_stm32f4xx_1.o
+    0x08002b72   0x08002b72   0x00000002   PAD
+    0x08002b74   0x08002b74   0x00000010   Code   RO          138    .text.TIM6_DAC_IRQHandler  stm32f4xx_it.o
+    0x08002b84   0x08002b84   0x000001a4   Code   RO          714    .text.TIM_Base_SetConfig  stm32f4xx_hal_tim.o
+    0x08002d28   0x08002d28   0x00000004   Code   RO          128    .text.UsageFault_Handler  stm32f4xx_it.o
+    0x08002d2c   0x08002d2c   0x00000022   Code   RO           54    .text._ZL11IMU_ReadRawP3IMU  imu.o
+    0x08002d4e   0x08002d4e   0x00000002   PAD
+    0x08002d50   0x08002d50   0x00000050   Code   RO           58    .text._ZL14IMU_ApplyScaleP3IMU  imu.o
+    0x08002da0   0x08002da0   0x0000007a   Code   RO           56    .text._ZL14IMU_RawToFloatP3IMU  imu.o
+    0x08002e1a   0x08002e1a   0x00000002   PAD
+    0x08002e1c   0x08002e1c   0x00000030   Code   RO          558    .text.__NVIC_EnableIRQ  stm32f4xx_hal_cortex.o
+    0x08002e4c   0x08002e4c   0x00000010   Code   RO          550    .text.__NVIC_GetPriorityGrouping  stm32f4xx_hal_cortex.o
+    0x08002e5c   0x08002e5c   0x00000042   Code   RO          552    .text.__NVIC_SetPriority  stm32f4xx_hal_cortex.o
+    0x08002e9e   0x08002e9e   0x00000002   PAD
+    0x08002ea0   0x08002ea0   0x0000003c   Code   RO          546    .text.__NVIC_SetPriorityGrouping  stm32f4xx_hal_cortex.o
+    0x08002edc   0x08002edc   0x0000003e   Code   RO           27    .text.bmi088_accel_read_reg  bmi088.o
+    0x08002f1a   0x08002f1a   0x00000002   PAD
+    0x08002f1c   0x08002f1c   0x00000030   Code   RO           25    .text.bmi088_accel_write_single_reg  bmi088.o
+    0x08002f4c   0x08002f4c   0x00000034   Code   RO           29    .text.bmi088_gyro_read_reg  bmi088.o
+    0x08002f80   0x08002f80   0x00000030   Code   RO           31    .text.bmi088_gyro_write_single_reg  bmi088.o
+    0x08002fb0   0x08002fb0   0x00000054   Code   RO           33    .text.bmi088_init   bmi088.o
+    0x08003004   0x08003004   0x0000003a   Code   RO           13    .text.bmi088_read_byte  bmi088.o
+    0x0800303e   0x0800303e   0x00000002   PAD
+    0x08003040   0x08003040   0x00000038   Code   RO           11    .text.bmi088_write_byte  bmi088.o
+    0x08003078   0x08003078   0x00000020   Code   RO           15    .text.bmi088_write_reg  bmi088.o
+    0x08003098   0x08003098   0x0000006a   Code   RO           67    .text.main          main.o
+    0x08003102   0x08003102   0x0000001a   Code   RO         1180    x$fpl$fpinit        fz_wm.l(fpinit.o)
+    0x0800311c   0x0800311c   0x00000010   Data   RO         1051    .rodata.AHBPrescTable  system_stm32f4xx_1.o
+    0x0800312c   0x0800312c   0x00000020   Data   RO         1241    Region$$Table       anon$$obj.o
 
 
-    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x08002d88, Size: 0x00000718, Max: 0x0001c000, ABSOLUTE)
+    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x08003150, Size: 0x00000748, Max: 0x0001c000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
-    0x20000000   0x08002d88   0x00000004   Data   RW         1035    .data.SystemCoreClock  system_stm32f4xx_1.o
-    0x20000004   0x08002d8c   0x00000001   Data   RW          661    .data.uwTickFreq    stm32f4xx_hal.o
-    0x20000005   0x08002d8d   0x00000003   PAD
-    0x20000008   0x08002d90   0x00000004   Data   RW          660    .data.uwTickPrio    stm32f4xx_hal.o
-    0x2000000c   0x08002d94   0x00000004   PAD
-    0x20000010        -       0x00000060   Zero   RW         1091    .bss                c_w.l(libspace.o)
-    0x20000070        -       0x00000001   Zero   RW           46    .bss.acc_data       callback.o
-    0x20000071        -       0x00000001   Zero   RW           60    .bss.acc_test       main.o
-    0x20000072   0x08002d94   0x00000002   PAD
-    0x20000074        -       0x00000058   Zero   RW           83    .bss.hspi1          spi.o
-    0x200000cc        -       0x00000048   Zero   RW           97    .bss.htim6          tim.o
-    0x20000114        -       0x00000004   Zero   RW          662    .bss.uwTick         stm32f4xx_hal.o
-    0x20000118        -       0x00000200   Zero   RW            2    HEAP                startup_stm32f407xx.o
-    0x20000318        -       0x00000400   Zero   RW            1    STACK               startup_stm32f407xx.o
+    0x20000000   0x08003150   0x00000004   Data   RW         1050    .data.SystemCoreClock  system_stm32f4xx_1.o
+    0x20000004   0x08003154   0x00000001   Data   RW          676    .data.uwTickFreq    stm32f4xx_hal.o
+    0x20000005   0x08003155   0x00000003   PAD
+    0x20000008   0x08003158   0x00000004   Data   RW          675    .data.uwTickPrio    stm32f4xx_hal.o
+    0x2000000c   0x0800315c   0x00000004   PAD
+    0x20000010        -       0x00000060   Zero   RW         1106    .bss                c_w.l(libspace.o)
+    0x20000070        -       0x00000058   Zero   RW           98    .bss.hspi1          spi.o
+    0x200000c8        -       0x00000048   Zero   RW          112    .bss.htim6          tim.o
+    0x20000110        -       0x00000030   Zero   RW           73    .bss.imu_sensor     main.o
+    0x20000140        -       0x00000001   Zero   RW           74    .bss.timIT          main.o
+    0x20000141   0x0800315c   0x00000003   PAD
+    0x20000144        -       0x00000004   Zero   RW          677    .bss.uwTick         stm32f4xx_hal.o
+    0x20000148        -       0x00000200   Zero   RW            2    HEAP                startup_stm32f407xx.o
+    0x20000348        -       0x00000400   Zero   RW            1    STACK               startup_stm32f407xx.o
 
 
-    Execution Region RW_IRAM2 (Exec base: 0x2001c000, Load base: 0x08002d98, Size: 0x00000000, Max: 0x00004000, ABSOLUTE)
+    Execution Region RW_IRAM2 (Exec base: 0x2001c000, Load base: 0x08003160, Size: 0x00000000, Max: 0x00004000, ABSOLUTE)
 
     **** No section assigned to this execution region ****
 
@@ -2578,10 +2622,11 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Object Name
 
-       368          0          0          0          0       3566   bmi088.o
-        46          0          0          0          1       3355   callback.o
+       516          0          0          0          0       3566   bmi088.o
+        40          0          0          0          0       3252   callback.o
        206          0          0          0          0       2094   gpio.o
-       248          0          0          0          1       2813   main.o
+       522         10          0          0          0       2966   imu.o
+       302          0          0          0         49       3124   main.o
        310          0          0          0         88       4913   spi.o
         64         26        392          0       1536        836   startup_stm32f407xx.o
        270          0          0          5          4       7092   stm32f4xx_hal.o
@@ -2590,16 +2635,16 @@ Image component sizes
         74          0          0          0          0       1458   stm32f4xx_hal_msp.o
       2566          0          0          0          0       7571   stm32f4xx_hal_rcc.o
       3196          0          0          0          0      19345   stm32f4xx_hal_spi.o
-      1146          0          0          0          0      35814   stm32f4xx_hal_tim.o
+      1392          0          0          0          0      35814   stm32f4xx_hal_tim.o
        306          0          0          0          0      15240   stm32f4xx_hal_tim_ex.o
         50          0          0          0          0       1101   stm32f4xx_it.o
         18          0         16          4          0       2488   system_stm32f4xx_1.o
        172          0          0          0         72       6755   tim.o
 
     ----------------------------------------------------------------------
-     10584         26        442         12       1708     129175   Object Totals
+     11554         36        440         12       1756     132349   Object Totals
          0          0         32          0          0          0   (incl. Generated)
-        66          0          2          3          6          0   (incl. Padding)
+        72          0          0          3          7          0   (incl. Padding)
 
     ----------------------------------------------------------------------
 
@@ -2650,15 +2695,15 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
 
-     11210         42        442         12       1804     129495   Grand Totals
-     11210         42        442         12       1804     129495   ELF Image Totals
-     11210         42        442         12          0          0   ROM Totals
+     12180         52        440         12       1852     132649   Grand Totals
+     12180         52        440         12       1852     132649   ELF Image Totals
+     12180         52        440         12          0          0   ROM Totals
 
 ==============================================================================
 
-    Total RO  Size (Code + RO Data)                11652 (  11.38kB)
-    Total RW  Size (RW Data + ZI Data)              1816 (   1.77kB)
-    Total ROM Size (Code + RO Data + RW Data)      11664 (  11.39kB)
+    Total RO  Size (Code + RO Data)                12620 (  12.32kB)
+    Total RW  Size (RW Data + ZI Data)              1864 (   1.82kB)
+    Total ROM Size (Code + RO Data + RW Data)      12632 (  12.34kB)
 
 ==============================================================================
 

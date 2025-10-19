@@ -5,13 +5,13 @@
 #ifndef IMU_BMI088_H
 #define IMU_BMI088_H
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 #include "main.h"
 
 #include "spi.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 //data T/R
 void bmi088_write_byte(uint8_t tx_data);

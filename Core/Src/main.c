@@ -25,6 +25,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "bmi088.h"
+#include "imu.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -46,6 +47,8 @@
 
 /* USER CODE BEGIN PV */
 uint8_t acc_test;
+uint8_t timIT;
+IMU imu_sensor;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -93,6 +96,7 @@ int main(void)
   /* USER CODE BEGIN 2 */
   HAL_TIM_Base_Start_IT(&htim6);
   bmi088_init();
+  IMU_Init(&imu_sensor, 0x02,0x02);
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -100,7 +104,11 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
-    bmi088_accel_read_reg(0x12,&acc_test,1);
+    // bmi088_accel_read_reg(0x12,&acc_test,1);
+    if (timIT==1) {
+      IMU_Update(&imu_sensor);
+      timIT = 0;
+    }
     /* USER CODE BEGIN 3 */
   }
   /* USER CODE END 3 */
