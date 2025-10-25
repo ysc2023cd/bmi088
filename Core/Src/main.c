@@ -22,11 +22,20 @@
 #include "iwdg.h"
 #include "usart.h"
 #include "gpio.h"
+#include "stdint.h"
+#include <stdbool.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+  bool RC_IsConnected(void);
+#ifdef __cplusplus
+}
+#endif
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include "bmi088.h"
-#include "imu.h"
+
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -47,7 +56,8 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-
+uint8_t connected;
+uint8_t recieve_data[18];
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -94,7 +104,7 @@ int main(void)
   MX_IWDG_Init();
   MX_USART3_UART_Init();
   /* USER CODE BEGIN 2 */
-
+  HAL_UARTEx_ReceiveToIdle_DMA(&huart3,recieve_data,18);
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -102,7 +112,9 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
-
+    if (RC_IsConnected()) {
+      HAL_IWDG_Refresh(&hiwdg);
+    }
     /* USER CODE BEGIN 3 */
   }
   /* USER CODE END 3 */
