@@ -41,7 +41,7 @@ public:
     void handle();                  // 解包数据，更新状态
     bool is_connected();
 
-    uint8_t rx_buf_[18],rx_data_[18];
+    uint8_t rx_buf_[32],rx_data_[32];
     RC_Data_t rc_data_;
     uint32_t last_tick_;            // 上次收到数据的时间
 private:
